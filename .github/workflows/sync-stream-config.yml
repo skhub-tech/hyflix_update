@@ -1,0 +1,49 @@
+name: Sync MovieBox Stream Config
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync stream_config from morphe-patches and run health check
+        id: sync
+        run: python3 .github/scripts/sync_stream_config.py
+
+      - name: Commit updated app_config.json
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app_config.json
+          git commit -m "chore(config): auto-sync MovieBox stream_config [skip ci]"
+          git push
+
+      - name: Alert via GitHub Issue on parse error or degraded stream
+        if: steps.sync.outputs.health_status == 'DEGRADED' || steps.sync.outputs.health_status == 'PARSE_ERROR'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.sync.outputs.health_status }}
+          DETAIL: ${{ steps.sync.outputs.health_detail }}
+        run: |
+          TITLE="[Alert] MovieBox stream check: ${STATUS}"
+          BODY="Automated 6-hour check reported **${STATUS}**.\n\nDetail: \`${DETAIL}\`\n\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING=$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$(printf '%b' "$BODY")"
+          else
+            gh issue create --title "$TITLE" --body "$(printf '%b' "$BODY")"
+          fi

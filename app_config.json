@@ -24,5 +24,19 @@
     "title": "Join Official Community",
     "description": "Get latest movies, instant OTT release notifications, and direct download links.",
     "button_text": "Join Official Telegram"
+  },
+  "stream_config": {
+    "website_domain": "https://moviebox01.com",
+    "website_play_host": "h5-api.aoneroom.com",
+    "website_headers": {
+      "x-fetc-url": "h5sec\u00a0",
+      "x-fetch-thief": "everyday\u00a0"
+    },
+    "viewer_addresses": [
+      "0.0.0.0:443",
+      "145.112.0.10:443",
+      "53.128.0.10:443",
+      "83.48.0.10:443"
+    ]
   }
 }
