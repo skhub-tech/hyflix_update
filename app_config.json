@@ -1,11 +1,11 @@
 {
   "app_update": {
-    "version_code": 3,
-    "version_name": "1.0.2",
-    "title": "HyFlix v1.0.2 Update Available",
-    "description": "\u2022 Fixed update download & storage error on Android 16\n\u2022 Direct in-app update & install enabled exclusively for Android TV / FireStick\n\u2022 Fixed search & video streaming engine with clean Search/Player UI",
+    "version_code": 5,
+    "version_name": "1.0.4",
+    "title": "HyFlix v1.0.4 Update Available",
+    "description": "\u2022 Fixed 15-minute preview limit & restored full-length 1080p / 4K streaming\n\u2022 Added GitHub Remote Config auto-sync for stream headers & domains\n\u2022 Added Search History on Phone & TV\n\u2022 Fixed Windows app icon to HyFlix logo",
     "download_url": "https://hyflix.vercel.app/",
-    "tv_download_url": "https://github.com/skhub-tech/hyflix_update/releases/download/v1.0.2/HyFlix-v1.0.2-Android-TV-FireStick.apk",
+    "tv_download_url": "https://github.com/skhub-tech/hyflix_update/releases/download/v1.0.4/HyFlix-v1.0.4-Android-TV-FireStick.apk",
     "direct_download": false,
     "button_text": "Update Now",
     "force_update": true
